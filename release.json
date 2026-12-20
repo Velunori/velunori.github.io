@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "version": "0.2.0-preview.4",
+  "build": "ad310f458e88912caf88606590dd8a04a2bb8f6eb3465ae39a05ae2110676889",
+  "date": "2026-12-20",
+  "installer": {
+    "url": "https://velunori.github.io/downloads/velunori-0.2.0-preview.4.sh",
+    "sha256": "e43d93d8a478a6fbefb321c47a4faac82047df76054713985d10e7ab312aeba5"
+  },
+  "components": [
+    {
+      "name": "bar",
+      "title": "Floating Bars",
+      "id": "velunori.bar"
+    },
+    {
+      "name": "clock",
+      "title": "Clock & Calendar",
+      "id": "velunori.clock"
+    },
+    {
+      "name": "control-center",
+      "title": "Control Center",
+      "id": "velunori.control-center"
+    },
+    {
+      "name": "notifications",
+      "title": "Notifications",
+      "id": "velunori.notifications"
+    },
+    {
+      "name": "menu",
+      "title": "Menu",
+      "id": "velunori.menu"
+    },
+    {
+      "name": "weather",
+      "title": "Weather",
+      "id": "velunori.weather"
+    },
+    {
+      "name": "update",
+      "title": "Update window",
+      "id": "velunori.update"
+    },
+    {
+      "name": "lockscreen",
+      "title": "Serene lock screen",
+      "id": "velunori.lockscreen"
+    },
+    {
+      "name": "plugins",
+      "title": "Plugins",
+      "id": "velunori.plugins"
+    },
+    {
+      "name": "theme",
+      "title": "Dusk theme & wallpaper"
+    }
+  ],
+  "notes": [
+    "Update Dusk explicitly from Plugins or with update --components theme. Boot splash installation and restoration are separate interactive actions.",
+    "Floating Bars centers the whole widget group without empty space on the shorter side and shows the Plugins icon once, even in older layouts with duplicate entries.",
+    "Adds Velunori Plugins (plugins, velunori.plugins): a window to update the release or single modules, add missing modules, remove them and enable or disable them. It runs the newest published installer after checking its SHA-256. Browse the Omarchy Marketplace, install from GitHub, link local folders and manage supported native plugins.",
+    "The installer gains add and remove. Removal gives each place back to Omarchy (built-in widgets, clones, absorbed indicators, the previous bar and theme), keeps calendars, accounts, saved cities and reminders unless --delete-data is given, and rolls back on failure.",
+    "Running the installer without flags now installs Velunori Plugins first and opens its window to choose modules (Add all or one at a time); the entire suite and the terminal list stay as choices 2 and 3. Run again on an installed desktop, it opens the window. Plugins puts a puzzle-piece icon in the bar, ahead of Control Center.",
+    "Adds --yes, status --json and a release.json feed on the website. Copied plugins name their release, feed and manager in .velunori-owner.json, so other plugin managers can recognise them."
+  ]
+}

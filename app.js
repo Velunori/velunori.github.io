@@ -83,7 +83,7 @@
   if (options) {
     options.hidden = false;
     const inputs = [...options.querySelectorAll('[name="component"]')];
-    const known = new Set(['bar','clock','control-center','notifications','menu','weather','update','lockscreen','theme']);
+    const known = new Set(['bar','clock','control-center','notifications','menu','weather','update','lockscreen','plugins','theme']);
     const cloud = options.elements.namedItem('cloud');
     try {
       const saved = JSON.parse(sessionStorage.getItem('velunori-selection-v2') || 'null');

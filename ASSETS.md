@@ -21,3 +21,5 @@ The website uses system sans-serif and serif fonts, with Georgia/Times New Roman
 ## Search/social assets
 
 `assets/social-card.png` is rendered from `scripts/social-card.html`, using the existing Dusk wallpaper and prism mark. PNG favicons/touch/browser icons are direct exports of the same existing vector mark. No new third-party image source or external font is used.
+
+The Plugins gallery image (`assets/screens/plugins.png`) is an offscreen render of the manager with sample release data from its UI test.

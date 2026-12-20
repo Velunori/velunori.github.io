@@ -3,6 +3,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import re
+import hashlib
+import json
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,11 +85,28 @@ for name in ['index.html', 'guide.html', 'privacy.html', 'terms.html']:
     footer = text.split('<footer', 1)[1]
     assert 'href="privacy.html"' in footer and 'href="terms.html"' in footer, (name, 'missing policy navigation')
 assert (ROOT / '.nojekyll').is_file()
-components = ['bar', 'clock', 'control-center', 'notifications', 'menu', 'weather', 'update', 'lockscreen', 'theme']
+components = ['bar', 'clock', 'control-center', 'notifications', 'menu', 'weather', 'update', 'lockscreen', 'plugins', 'theme']
 html = (ROOT / 'index.html').read_text()
 assert all(f'https://github.com/Velunori/{name}"' in html for name in components)
-assert len(re.findall(r'role="tab" ', html)) == 8
-print('Metadata, sitemap, local-only runtime assets and all nine component links OK.')
+assert len(re.findall(r'role="tab" ', html)) == 9
+print('Metadata, sitemap, local-only runtime assets and all ten component links OK.')
+
+feed = json.loads((ROOT / 'release.json').read_text())
+version = feed['version']
+download = f'downloads/velunori-{version}.sh'
+assert feed['installer']['url'] == 'https://velunori.github.io/' + download
+assert [item['name'] for item in feed['components']] == components
+assert f'"softwareVersion":"{version}"' in html
+for page in ('index.html', 'guide.html'):
+    source = (ROOT / page).read_text()
+    assert f'href="{download}"' in source
+    assert re.findall(r'name="component" value="([^"]+)"', source) == components
+for filename in ('install.sh', download):
+    path = ROOT / filename
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    assert digest == feed['installer']['sha256']
+    assert Path(str(path) + '.sha256').read_text().split() == [digest, path.name]
+print('Release feed, version, module choices and both installer checksums agree.')
 
 from seo import check_seo
 check_seo(ROOT)

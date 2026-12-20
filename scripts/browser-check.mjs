@@ -111,7 +111,7 @@ try {
   await viewport(1440, 1000);
   await navigate(pathToFileURL(join(root, 'index.html')).href);
   assert((await evaluate("document.getElementById('install-code').textContent")).includes('bash -s -- --all'));
-  assert.equal(await evaluate("document.querySelectorAll('.component-list > a').length"), 9);
+  assert.equal(await evaluate("document.querySelectorAll('.component-list > a').length"), 10);
   await click('button[data-layout="orbit"]');
   assert.equal(await evaluate("document.getElementById('desktop-preview').dataset.layout"), 'orbit');
   console.log('Direct file opening and layout controls work.');
@@ -121,7 +121,7 @@ try {
   await click('button[data-layout="orbit"]'); await click('button[data-accent="mint"]');
   assert.equal(await evaluate("document.getElementById('preview-status').textContent"), 'Orbit layout with Mint bar accent.');
   await click('button[data-layout="island"]'); await click('button[data-accent="lavender"]');
-  for (const name of ['clock', 'control-center', 'menu', 'notifications', 'weather', 'update', 'lockscreen', 'theme']) {
+  for (const name of ['clock', 'control-center', 'menu', 'notifications', 'weather', 'update', 'lockscreen', 'plugins', 'theme']) {
     await click(`#tab-${name}`);
     assert.equal(await evaluate("document.querySelectorAll('.tour-panel:not([hidden])').length"), 1);
     await evaluate(`document.querySelector('#panel-${name} img').decode()`);
@@ -138,7 +138,7 @@ try {
   await waitFor("!document.getElementById('preview-dialog').open && !document.documentElement.classList.contains('no-scroll')");
   assert.equal(await evaluate("document.getElementById('preview-dialog').open"), false);
   assert.equal(await evaluate("document.documentElement.classList.contains('no-scroll')"), false);
-  console.log('All eight gallery previews load; keyboard navigation and modal Escape work.');
+  console.log('All nine gallery previews load; keyboard navigation and modal Escape work.');
 
   await evaluate("document.getElementById('install').scrollIntoView({block:'start',behavior:'instant'})");
   const installClip = await evaluate("(() => { const r=document.getElementById('install').getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height,scale:1}; })()");
@@ -174,7 +174,7 @@ try {
   await click('[value="theme"]');
   assert.equal(await evaluate("document.querySelector('[data-copy=install-code]').disabled"), true);
   await click('[data-install-mode="all"]');
-  assert.equal(await evaluate("document.querySelectorAll('[name=component]:checked').length"), 9);
+  assert.equal(await evaluate("document.querySelectorAll('[name=component]:checked').length"), 10);
   await noOverflow('desktop guide'); await screenshot('guide-desktop.png');
   for (const [path, heading] of [['privacy.html', 'Privacy policy'], ['terms.html', 'Terms of use']]) {
     await navigate(base + '/' + path);

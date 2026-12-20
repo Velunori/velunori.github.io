@@ -16,7 +16,7 @@ Open `http://127.0.0.1:8080/`. Stop the server with Ctrl+C. No dependencies or b
 
 ## Included
 
-- `index.html`: full Dusk landing page, interactive bar illustration, eight screenshot views, nine-component overview, installation configurator, FAQ and community links.
+- `index.html`: full Dusk landing page, interactive bar illustration, nine screenshot views, ten-component overview, installation configurator, FAQ and community links.
 - `guide.html`: requirements, installation, first steps, calendars, updates, recovery, troubleshooting and support.
 - `privacy.html` and `terms.html`: public-facing privacy and terms pages for the desktop suite and website, including Google calendar access, local storage, disconnection and deletion. Link these URLs in Google OAuth Branding after publishing the repository.
 - `404.html`: custom error page.
@@ -86,7 +86,7 @@ If you move to a custom domain, update canonical/social URLs, `sitemap.xml`, `ro
 
 ## Maintain content
 
-The download is built from `Velunori/velunori/installer/engine.py` and `installer/catalog.json`. Its supported actions are `plan`, `check`, `install` and `status`; selection uses `--all` or `--components`, with optional `--cloud`. Keep generated commands and compatibility notes aligned with the engine. In-place upgrades and managed removal are not implemented yet. Calendar support and limitations follow the clock README. Component screenshots come directly from each component's preview check; the website gives all eight gallery views the same Dusk wallpaper frame. Do not copy the gradient-backed `docs/preview.png` compositions into the site, and do not present sample renders as live account or desktop verification. See `ASSETS.md` for capture states.
+The download is built from `Velunori/velunori/installer/engine.py` and `installer/catalog.json`. Its supported actions are `plan`, `check`, `install` and `status`; selection uses `--all` or `--components`, with optional `--cloud`. Keep generated commands and compatibility notes aligned with the engine. In-place upgrades and managed removal are not implemented yet. Calendar support and limitations follow the clock README. Component screenshots come directly from each component's preview check; the website gives all nine gallery views the same Dusk wallpaper frame. Do not copy the gradient-backed `docs/preview.png` compositions into the site, and do not present sample renders as live account or desktop verification. See `ASSETS.md` for capture states.
 
 Change shared colors and type in `styles.css`. The layout preview's accent affects only the illustrative bar; it does not recolor the real settings screenshot or apply desktop settings. Add gallery panels in HTML and maintain matching tab IDs and `aria-controls`.
 
